@@ -1,0 +1,62 @@
+[
+  {
+    "audio": "yonerge",
+    "text": "Bu hangi şekle benziyor? Haydi çizimi tamamla ve şeklimizi bul."
+  },
+  {
+    "audio": "kenar-1",
+    "text": "Birinci kenarımızı çizdin!"
+  },
+  {
+    "audio": "kenar-2",
+    "text": "Harika gidiyorsun! İkinci kenar da tamam."
+  },
+  {
+    "audio": "kenar-3",
+    "text": "Haydi, az kaldı! Üçüncü kenarı da çizdin."
+  },
+  {
+    "audio": "tamamlandi",
+    "text": "Dikdörtgenimizi tamamladın!"
+  },
+  {
+    "audio": "bilgiler",
+    "text": "Bu bir dikdörtgen. Dikdörtgenin dört düz kenarı ve dört köşesi vardır. Karşılıklı kenarları aynı uzunluktadır. Bu defterin kapağında iki uzun ve iki kısa kenar görüyoruz."
+  },
+  {
+    "audio": "kare-tamamlandi",
+    "text": "Karemizi tamamladın!"
+  },
+  {
+    "audio": "kare-bilgiler",
+    "text": "Bu bir kare. Karenin dört düz kenarı ve dört köşesi vardır. Bütün kenarları aynı uzunluktadır. Kareyi çevirsek de kare olarak kalır."
+  },
+  {
+    "audio": "ucgen-tamamlandi",
+    "text": "Üçgenimizi tamamladın!"
+  },
+  {
+    "audio": "ucgen-bilgiler",
+    "text": "Bu bir üçgen. Üçgenin üç düz kenarı ve üç köşesi vardır. Üç kenarı birleşerek kapalı bir şekil oluşturur. Bu uçurtmanın gövdesi üçgen biçimindedir."
+  },
+  {
+    "audio": "daire-ilk",
+    "text": "Yuvarlak çizgiyi takip etmeye devam et."
+  },
+  {
+    "audio": "daire-orta",
+    "text": "Harika gidiyorsun! Dairenin etrafında ilerliyorsun."
+  },
+  {
+    "audio": "daire-son",
+    "text": "Haydi, az kaldı! Başladığın yere doğru ilerle."
+  },
+  {
+    "audio": "daire-tamamlandi",
+    "text": "Dairemizi tamamladın!"
+  },
+  {
+    "audio": "daire-bilgiler",
+    "text": "Bu bir daire. Dairenin köşesi ve düz kenarı yoktur. Yuvarlak bir şekildir. Saatin yüzü daire biçimindedir."
+  }
+]

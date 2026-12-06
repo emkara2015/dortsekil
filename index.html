@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ee">
+  <title>Kaan ve Zeynep · Şekiller</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="player.css">
+</head>
+<body>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">KAAN VE ZEYNEP İLE KEŞFET</p><h1 id="page-title">Hikâyeyi izle, şekli keşfet.</h1></div>
+      <span class="chapter">01 <span>/ İlk keşif</span></span>
+    </section>
+    <section class="activity" aria-label="Video ve çizim etkinliği">
+      <div id="stage" class="stage" data-mode="ready">
+        <video id="video" playsinline preload="auto" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="assets/baslangic.jpg" aria-label="Kaan ve Zeynep'in hikâyesi"><source src="assets/final.mp4" type="video/mp4"></video>
+        <div class="discovery-sky" aria-hidden="true"></div>
+        <div id="scene-layer" class="scene-layer">
+          <img id="freeze" src="assets/dikdortgen-kare.jpg" alt="Düz kenarlı, dikdörtgen biçimindeki mavi defter kapağı" draggable="false" hidden>
+          <canvas id="drawing" aria-label="İstediğin kenardan başla, istediğin yönde defterin çevresini çiz" hidden></canvas>
+        </div>
+        <section id="discovery" class="discovery" aria-labelledby="discovery-title" hidden>
+          <p class="eyebrow">HARİKA, ŞEKLİMİZİ BULDUN!</p>
+          <h2 id="discovery-title">Bu bir dikdörtgen!</h2>
+          <ul class="fact-list">
+            <li><strong>4 düz kenarı</strong> vardır.</li>
+            <li><strong>4 köşesi</strong> vardır.</li>
+            <li><strong>Karşılıklı kenarları</strong> aynı uzunluktadır.</li>
+            <li>Bu kapakta <strong>2 uzun, 2 kısa kenar</strong> görüyoruz.</li>
+          </ul>
+          <div class="discovery-actions"><button id="facts-audio" class="quiet-button">Dinle ♪</button><button id="continue" class="primary-button">Devam et →</button></div>
+        </section>
+        <section id="journey-complete" class="journey-complete" aria-labelledby="journey-title" hidden>
+          <span class="completion-mark" aria-hidden="true">✓</span>
+          <h2 id="journey-title" tabindex="-1"><span>Tebrikler!</span> Etkinliğimizi tamamladın.</h2>
+          <button id="watch-again" class="primary-button">Yeniden İzle</button>
+        </section>
+        <div id="start-screen" class="start-screen"><button id="start" class="play-button"><span aria-hidden="true">▶</span> Hikâyeyi başlat</button></div>
+        <div id="error" class="error" role="alert" hidden>Video açılamadı. assets/final.mp4 dosyasının bu klasörde bulunduğundan emin ol. <button id="retry">Tekrar dene</button></div>
+      <div class="screen-reader-status"><span id="stage-badge"></span><span id="status-icon"></span><span id="step-label"></span><span id="message" role="status" aria-live="polite"></span><span id="hint"></span><span id="trace-controls" hidden></span></div>
+      <button id="jump" hidden>Çizime geç</button>
+      <div id="timeline" class="video-timeline" aria-label="Video süresi ve etkinlik yeri. Çubuktan ileri veya geri sarılmaz." aria-hidden="true" inert>
+        <span id="timeline-note" class="screen-reader-status">Çizim etkinliği · 00:14</span>
+        <div class="timeline-main">
+        <div class="transport-controls" aria-label="Video kontrolleri"><button id="replay" class="transport-button" aria-label="Baştan izle" title="Baştan izle">↶</button><button id="pause" class="transport-button" aria-label="Videoyu oynat" title="Oynat / duraklat">▶</button></div>
+        <div class="timeline-path">
+        <div id="timeline-progress" class="timeline-track" role="progressbar" aria-label="Hikâyedeki ilerleme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="timeline-fill" class="timeline-fill"></span>
+          <span class="chapter-tick" data-time="14.93"></span><span class="chapter-tick" data-time="29.86"></span><span class="chapter-tick" data-time="39.937"></span>
+        </div>
+        <button id="activity-marker" class="activity-marker" type="button" disabled aria-label="Çizim etkinliği henüz izlenmedi"><span class="marker-icon" aria-hidden="true">✎</span><span id="marker-label" class="marker-label">Çizim</span></button>
+        <div class="timeline-chapters" aria-label="Hikâyenin bölümleri"><span>1 · Evde</span><span>2 · Parkta</span><span>3 · Yardımlaşma</span><span>4 · Saat</span></div>
+        </div>
+        <span id="video-time">00:00 / 00:54</span>
+        <div class="timeline-actions"><button id="sound" class="transport-button" aria-pressed="true" aria-label="Sesi kapat" title="Sesi kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9H8L13 5V19L8 15H4Z M16 8Q20 12 16 16 M19 5Q25 12 19 19"/></svg></button><button id="fullscreen" class="transport-button" aria-label="Tam ekranı aç" title="Tam ekran">⛶</button></div>
+        </div>
+      </div>
+      </div>
+    </section>
+    <p class="footnote">İstediğin kenardan başla, istediğin yönde çiz. Elini kaldırsan da çizdiklerin korunur.</p>
+  </main>
+  <footer>Bir hikâye, küçük keşifler.</footer>
+  <audio id="narrator" preload="auto" hidden></audio>
+  <script src="tracing.js"></script>
+  <script src="perspective.js"></script>
+  <script src="activities.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

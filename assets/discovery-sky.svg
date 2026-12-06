@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1382" height="768" viewBox="0 0 1382 768" fill="none">
+  <defs>
+    <g id="sun">
+      <g stroke="#D99C4B" stroke-width="2.4" stroke-linecap="round"><path d="M0-54v-10M27-47l5-9M47-27l9-5M54 0h10M47 27l9 5M27 47l5 9M0 54v10M-27 47l-5 9M-47 27l-9 5M-54 0h-10M-47-27l-9-5M-27-47l-5-9"/></g>
+      <circle r="44" fill="#FFD975" stroke="#DDA04F" stroke-width="2"/>
+      <path d="M-21-5q5-7 10 0M11-5q5-7 10 0M-9 12q9 11 18 0" stroke="#BA8847" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="-23" cy="9" rx="7" ry="4" fill="#F6AD74"/><ellipse cx="23" cy="9" rx="7" ry="4" fill="#F6AD74"/>
+    </g>
+    <g id="cloud"><path d="M7 62C-5 56 2 40 15 41C10 20 37 10 49 26C53-6 96-10 108 21C126 10 149 27 143 46C162 43 171 61 159 66C126 70 35 69 7 62Z" fill="#FFF2CC" stroke="#D8AA77" stroke-width="2" stroke-linejoin="round"/></g>
+  </defs>
+  <g opacity=".72"><use href="#sun" transform="translate(171 72) scale(.8)"/><use href="#cloud" transform="translate(29 72) scale(1.05)"/></g>
+  <g opacity=".7"><use href="#sun" transform="translate(508 48) scale(.5)"/><use href="#cloud" transform="translate(431 39) scale(.64)"/></g>
+  <use href="#cloud" transform="translate(884 10) scale(.78)" opacity=".65"/>
+  <g opacity=".78"><use href="#sun" transform="translate(1333 66) scale(1.02)"/><use href="#cloud" transform="translate(1191 76) scale(1.05)"/></g>
+  <use href="#cloud" transform="translate(1305 267) scale(.72)" opacity=".6"/>
+  <use href="#cloud" transform="translate(-67 491) scale(.85)" opacity=".55"/>
+  <use href="#cloud" transform="translate(53 586) scale(.82)" opacity=".65"/>
+  <use href="#cloud" transform="translate(1094 641) scale(2.12)" opacity=".68"/>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "name": "sekil-dedektifleri-ilk-kesif",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node server.cjs", "test": "node --test tests/tracing.test.cjs", "test:browser": "playwright test" },
+  "devDependencies": { "@playwright/test": "^1.58.0" }
+}
