@@ -1,0 +1,9 @@
+node_modules/
+test-results/
+playwright-report/
+*.zip
+*.log
+.env
+.env.*
+assets/*.mp4
+!assets/final-park-ses-duzeltildi.mp4

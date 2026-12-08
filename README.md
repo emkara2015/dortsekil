@@ -30,3 +30,6 @@ Sesli yönerge, dört kenar mesajı ve bilgi anlatımı `assets/audio` klasörü
 Telefonda aynı Wi-Fi ağı üzerinden bilgisayarın yerel IP adresi ve `:4173` portuyla açılabilir. Windows güvenlik duvarı yerel ağ erişimini engelliyorsa izin verilmesi gerekebilir. Alternatif olarak klasörün tamamı herhangi bir statik web sunucusuna yüklenebilir.
 
 Geliştirme kontrolleri: `npm install`, `npm test`, `npm run test:browser`.
+
+
+GitHub Pages: yayın kaynağı `yeni` dalının kök klasörüdür. Bu statik uygulama Node sunucusu gerektirmez. `.nojekyll` dosyası doğrudan HTML/CSS/JavaScript yayını sağlar. Yalnızca güncel birleşik video depoya dahil edilir.
