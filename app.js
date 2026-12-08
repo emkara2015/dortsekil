@@ -244,8 +244,8 @@
     ctx.setLineDash([9 / scale, 9 / scale]);
     ctx.shadowColor = 'rgba(32,53,36,.35)'; ctx.shadowBlur = 3 / scale;
     ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
-    // A white halo and dark magenta ink stay distinct on all four real objects.
-    const ink = '#a51b70';
+    // A white halo separates vivid orange ink from each real object.
+    const ink = '#ff6a00';
     const segments = trace.segments();
     for (const segment of segments) {
       path(segment); ctx.strokeStyle = '#fffdf7'; ctx.lineWidth = line * 1.25 + 3 / scale; ctx.stroke();
