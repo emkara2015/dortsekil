@@ -16,7 +16,7 @@
     </section>
     <section class="activity" aria-label="Video ve çizim etkinliği">
       <div id="stage" class="stage" data-mode="ready">
-        <video id="video" playsinline preload="auto" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="assets/baslangic.jpg" aria-label="Kaan ve Zeynep'in hikâyesi"><source src="assets/final.mp4" type="video/mp4"></video>
+        <video id="video" playsinline preload="auto" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="assets/baslangic.jpg" aria-label="Kaan ve Zeynep'in hikâyesi"><source src="assets/final-park-ses-duzeltildi.mp4" type="video/mp4"></video>
         <div class="discovery-sky" aria-hidden="true"></div>
         <div id="scene-layer" class="scene-layer">
           <img id="freeze" src="assets/dikdortgen-kare.jpg" alt="Düz kenarlı, dikdörtgen biçimindeki mavi defter kapağı" draggable="false" hidden>
@@ -39,7 +39,7 @@
           <button id="watch-again" class="primary-button">Yeniden İzle</button>
         </section>
         <div id="start-screen" class="start-screen"><button id="start" class="play-button"><span aria-hidden="true">▶</span> Hikâyeyi başlat</button></div>
-        <div id="error" class="error" role="alert" hidden>Video açılamadı. assets/final.mp4 dosyasının bu klasörde bulunduğundan emin ol. <button id="retry">Tekrar dene</button></div>
+        <div id="error" class="error" role="alert" hidden>Video açılamadı. assets/final-park-ses-duzeltildi.mp4 dosyasının bu klasörde bulunduğundan emin ol. <button id="retry">Tekrar dene</button></div>
       <div class="screen-reader-status"><span id="stage-badge"></span><span id="status-icon"></span><span id="step-label"></span><span id="message" role="status" aria-live="polite"></span><span id="hint"></span><span id="trace-controls" hidden></span></div>
       <button id="jump" hidden>Çizime geç</button>
       <div id="timeline" class="video-timeline" aria-label="Video süresi ve etkinlik yeri. Çubuktan ileri veya geri sarılmaz." aria-hidden="true" inert>
@@ -49,10 +49,10 @@
         <div class="timeline-path">
         <div id="timeline-progress" class="timeline-track" role="progressbar" aria-label="Hikâyedeki ilerleme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <span id="timeline-fill" class="timeline-fill"></span>
-          <span class="chapter-tick" data-time="14.93"></span><span class="chapter-tick" data-time="29.86"></span><span class="chapter-tick" data-time="39.937"></span>
+          <span class="chapter-tick" data-time="14.93"></span><span class="chapter-tick" data-time="29.966667"></span><span class="chapter-tick" data-time="40.037"></span><span class="chapter-tick" data-time="55.033333"></span>
         </div>
         <button id="activity-marker" class="activity-marker" type="button" disabled aria-label="Çizim etkinliği henüz izlenmedi"><span class="marker-icon" aria-hidden="true">✎</span><span id="marker-label" class="marker-label">Çizim</span></button>
-        <div class="timeline-chapters" aria-label="Hikâyenin bölümleri"><span>1 · Evde</span><span>2 · Parkta</span><span>3 · Yardımlaşma</span><span>4 · Saat</span></div>
+        <div class="timeline-chapters" aria-label="Hikâyenin bölümleri"><span>1 · Evde</span><span>2 · Parkta</span><span>3 · Yardımlaşma</span><span>4 · Saat</span><span>5 · Eve dönüş</span></div>
         </div>
         <span id="video-time">00:00 / 00:54</span>
         <div class="timeline-actions"><button id="sound" class="transport-button" aria-pressed="true" aria-label="Sesi kapat" title="Sesi kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9H8L13 5V19L8 15H4Z M16 8Q20 12 16 16 M19 5Q25 12 19 19"/></svg></button><button id="fullscreen" class="transport-button" aria-label="Tam ekranı aç" title="Tam ekran">⛶</button></div>
@@ -67,6 +67,7 @@
   <script src="tracing.js"></script>
   <script src="perspective.js"></script>
   <script src="activities.js"></script>
+  <script src="effects.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

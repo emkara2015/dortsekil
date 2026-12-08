@@ -19,7 +19,7 @@ test('full journey pauses at all four shapes, shows their own facts, and unlocks
     await page.screenshot({path:`test-results/${a.id}-tracing.png`,animations:'disabled'});
     await draw(page,a,i%2?-1:1);await expect(page.locator('#drawing')).toHaveAttribute('data-complete','true');
     await expect(page.locator('#discovery')).toBeVisible();await expect(page.locator('#discovery-title')).toHaveText(a.title);
-    await expect(page.locator('.fact-list li')).toHaveCount(4);
+    await expect(page.locator('.fact-list li')).toHaveCount(a.facts.length);
     await page.screenshot({path:`test-results/${a.id}-complete.png`,animations:'disabled'});
     if(i>0){
       await page.mouse.move(20,100);await page.locator('#sound').click();await page.locator('#facts-audio').click();
@@ -28,9 +28,13 @@ test('full journey pauses at all four shapes, shows their own facts, and unlocks
       await page.mouse.move(20,100);await page.locator('#sound').click();
     }
     await page.locator('#continue').click();
+    if (a.id === 'daire') {
+      await expect.poll(()=>page.locator('#video').evaluate(v=>v.currentTime)).toBeGreaterThanOrEqual(55.033333);
+      await expect(page.locator('.timeline-chapters span.active')).toHaveText('5 · Eve dönüş');
+    }
   }
-  await expect.poll(()=>page.locator('#video').evaluate(v=>v.ended)).toBe(true);expect(errors).toEqual([]);
-  await expect(page.locator('#journey-complete')).toBeVisible();
+  await expect.poll(()=>page.locator('#video').evaluate(v=>v.ended),{timeout:20000}).toBe(true);expect(errors).toEqual([]);
+  await expect(page.locator('#journey-complete')).toBeVisible({timeout:20000});
   await expect(page.locator('#journey-title')).toHaveText('Tebrikler! Etkinliğimizi tamamladın.');
   await page.screenshot({path:'test-results/journey-finished.png',animations:'disabled'});
   await page.locator('#watch-again').click();await expect(page.locator('#stage')).toHaveAttribute('data-mode','playing');
@@ -62,7 +66,7 @@ test('mobile touch traces every shape and keeps its written facts inside the sam
     await page.screenshot({path:`test-results/mobile-${a.id}.png`,animations:'disabled'});
     await page.locator('#continue').click();
   }
-  await expect(page.locator('#journey-complete')).toBeVisible();
+  await expect(page.locator('#journey-complete')).toBeVisible({timeout:20000});
   await page.screenshot({path:'test-results/mobile-finished.png',animations:'disabled'});
   await page.locator('#watch-again').click();await expect(page.locator('#stage')).toHaveAttribute('data-mode','playing');
   await expect(page.locator('#journey-complete')).toBeHidden();

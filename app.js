@@ -7,13 +7,15 @@
   let corners = activity.points, frameTransform = FramePerspective.homography(activity.source, activity.target);
   let trace = new PerimeterTrace(corners);
   const visited = activities.map(() => false), finishedActivities = activities.map(() => false);
-  const instruction = 'Bu hangi şekle benziyor? Haydi çizimi tamamla ve şeklimizi bul.';
+  const defaultInstruction = 'Bu hangi şekle benziyor? Haydi çizimi tamamla ve şeklimizi bul.';
+  let instruction = defaultInstruction;
+  const journeyCompletion = 'Tebrikler! Etkinliğimizi tamamladın.';
   let feedback = activity.feedback.map(item => item.text), facts = activity.speech;
   let mode = 'ready', sound = true, activePointer = null, voice = null;
   let scale = 1, dpr = 1, lastHint = 0;
   const narrator = $('narrator');
   narrator.preload = 'auto';
-  const recordings = new Map([[instruction, 'yonerge'], ...activities.flatMap(item => [[item.speech, item.factsAudio], ...item.feedback.map(line => [line.text, line.audio])])]);
+  const effects = new DrawingEffects(() => !narrator.paused && !narrator.ended);
   let narrationQueue = [], narrating = false, narrationVersion = 0, currentNarration = null;
   let completionTimer = null, completionReadyAt = 0;
   let controlsTimer = null, controlsHovered = false;
@@ -34,6 +36,8 @@
 
   function configureActivity(index) {
     activityIndex = index; activity = activities[index]; corners = activity.points;
+    effects.configure(activity.id);
+    instruction = activity.instruction || defaultInstruction;
     feedback = activity.feedback.map(item => item.text); facts = activity.speech;
     frameTransform = FramePerspective.homography(activity.source, activity.target);
     trace = activity.type === 'circle' ? new CircleTrace(activity.center, activity.radius) : new PerimeterTrace(corners);
@@ -116,7 +120,9 @@
     if (!narrationQueue.length) { maybeRevealDiscovery(); return; }
     const text = narrationQueue.shift(), version = ++narrationVersion;
     narrating = true; currentNarration = text;
-    narrator.src = `assets/audio/${recordings.get(text)}.mp3`;
+    const recording = text === journeyCompletion ? 'daire-etkinlik-tamamlandi' : text === instruction ? (activity.instructionAudio || 'yonerge') : text === activity.speech ? activity.factsAudio : activity.feedback.find(line => line.text === text)?.audio;
+    const audioFile = activityIndex === 0 ? `dikdortgen-${recording}` : recording;
+    narrator.src = `assets/audio/${audioFile}.mp3`;
     let fallbackStarted = false;
     const fallback = () => {
       if (fallbackStarted) return;
@@ -145,13 +151,13 @@
   chooseVoice();
   if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', chooseVoice);
 
-  function setMode(next) { mode = next; stage.dataset.mode = next; document.body.dataset.mode = next; resize(); updateTimeline(); updateTransport(); }
+  function setMode(next) { if (next !== 'tracing') effects.stopDrawing(); mode = next; stage.dataset.mode = next; document.body.dataset.mode = next; resize(); updateTimeline(); updateTransport(); }
   function timeText(seconds) {
     const value = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
     return `${String(Math.floor(value / 60)).padStart(2, '0')}:${String(value % 60).padStart(2, '0')}`;
   }
   function updateTimeline() {
-    const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 54.938;
+    const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 67.066667;
     const inActivity = ['tracing', 'celebrating', 'complete'].includes(mode);
     const current = inActivity ? activity.stop : video.currentTime;
     const percent = Math.max(0, Math.min(100, current / duration * 100));
@@ -170,7 +176,7 @@
     const next = activities[nextCheckpointIndex];
     $('timeline-note').textContent = inActivity ? (trace.complete ? `${activity.name} tamamlandı ✓` : 'Çizim zamanı · video durdu') : next ? `Çizim etkinliği · ${timeText(next.stop)}` : 'Dört şekli de keşfettin!';
     document.querySelectorAll('.chapter-tick').forEach(el => { el.style.left = `${Number(el.dataset.time) / duration * 100}%`; });
-    const chapter = current >= 39.937 ? 3 : current >= 29.86 ? 2 : current >= 14.93 ? 1 : 0;
+    const chapter = current >= 55.033333 ? 4 : current >= 40.037 ? 3 : current >= 29.966667 ? 2 : current >= 14.93 ? 1 : 0;
     document.querySelectorAll('.timeline-chapters span').forEach((el, i) => el.classList.toggle('active', i === chapter));
   }
   function setMessage(title, hint) {
@@ -238,19 +244,25 @@
     ctx.setLineDash([9 / scale, 9 / scale]);
     ctx.shadowColor = 'rgba(32,53,36,.35)'; ctx.shadowBlur = 3 / scale;
     ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
-    for (const segment of trace.segments()) {
-      path(segment); ctx.strokeStyle = '#a8ffd0'; ctx.lineWidth = line * 1.25;
-      ctx.shadowColor = '#123c3455'; ctx.shadowBlur = 3 / scale; ctx.stroke(); ctx.shadowBlur = 0;
+    // A white halo and dark magenta ink stay distinct on all four real objects.
+    const ink = '#a51b70';
+    const segments = trace.segments();
+    for (const segment of segments) {
+      path(segment); ctx.strokeStyle = '#fffdf7'; ctx.lineWidth = line * 1.25 + 3 / scale; ctx.stroke();
+    }
+    for (const segment of segments) {
+      path(segment); ctx.strokeStyle = ink; ctx.lineWidth = line * 1.25; ctx.stroke();
     }
     for (let i = 0; i < corners.length; i++) {
       const p = corners[i], done = trace.completedEdges[i] && trace.completedEdges[(i + corners.length - 1) % corners.length];
       ctx.beginPath(); ctx.arc(p.x, p.y, (done ? 5 : 3) / scale, 0, Math.PI * 2);
-      ctx.fillStyle = done ? '#a8ffd0' : '#fff6d7bb'; ctx.fill();
+      ctx.fillStyle = done ? ink : '#fff6d7bb'; ctx.fill();
+      if (done) { ctx.lineWidth = 1.5 / scale; ctx.strokeStyle = '#fffdf7'; ctx.stroke(); }
     }
     if (trace.active && trace.cursor && !trace.complete) {
       const p = trace.cursor;
       ctx.beginPath(); ctx.arc(p.x, p.y, 6 / scale, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffd67d'; ctx.fill(); ctx.lineWidth = 2 / scale; ctx.strokeStyle = '#fffdf1'; ctx.stroke();
+      ctx.fillStyle = ink; ctx.fill(); ctx.lineWidth = 2 / scale; ctx.strokeStyle = '#fffdf1'; ctx.stroke();
     }
   }
   function startDrawing(index = nextCheckpointIndex) {
@@ -272,6 +284,7 @@
     speak(instruction, true);
   }
   function completed() {
+    effects.success();
     finishedActivities[activityIndex] = true;
     setMode('celebrating');
     completionReadyAt = performance.now() + 1800;
@@ -289,7 +302,8 @@
     // The traced object moves left and the written facts appear inside the same screen.
   }
   function finishEdge(n) {
-    progress(); speak(feedback[n - 1], true);
+    effects.corner(n);
+    progress(); if (activity.feedback[n - 1].audio) speak(feedback[n - 1], true);
     if (n === feedback.length) completed();
     else setMessage(feedback[n - 1], 'Çizmeye devam et! İstediğin yönde ilerleyebilirsin.');
   }
@@ -303,6 +317,7 @@
     return activity.type === 'circle' ? Math.min(value, activity.radius * .2) : value;
   }
   function release(event) {
+    effects.stopDrawing();
     if (activePointer === null || (event && event.pointerId !== activePointer)) return;
     const pointer = activePointer;
     activePointer = null; canvas.dataset.pointerActive = 'false';
@@ -327,6 +342,8 @@
     for (const sample of events.length ? events : [e]) {
       const p = point(sample);
       const result = trace.move(p, tolerance());
+      if (trace.cursor && !trace.complete) effects.move(trace.cursor.edge || 0);
+      else effects.stopDrawing();
       for (const edge of result.finishedEdges) finishEdge(trace.edge - result.finishedEdges.length + result.finishedEdges.indexOf(edge) + 1);
       if (trace.complete) break;
     }
@@ -336,9 +353,9 @@
   canvas.addEventListener('pointercancel', release);
   canvas.addEventListener('lostpointercapture', release);
   canvas.addEventListener('contextmenu', e => e.preventDefault());
-  window.addEventListener('blur', () => release());
+  window.addEventListener('blur', () => { effects.stopAll(); release(); });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { release(); if (mode === 'playing' || mode === 'continuing') video.pause(); }
+    if (document.hidden) { effects.stopAll(); release(); if (mode === 'playing' || mode === 'continuing') video.pause(); }
   });
   // Text updates must never cancel the active pointer. Only a real width change does.
   let previousLayout = '';
@@ -388,6 +405,7 @@
       setMode('finished'); $('journey-complete').hidden = false;
       setMessage('Tebrikler, etkinliğimizi tamamladın!', 'Yeniden İzle düğmesiyle baştan başlayabilirsin.');
       $('journey-title').focus({ preventScroll: true });
+      speak(journeyCompletion, true);
     }
   });
   $('pause').addEventListener('click', () => {
@@ -400,12 +418,12 @@
   $('facts-audio').addEventListener('click', () => speak(facts, true));
   function replayActivity(index) {
     if (!visited[index]) return;
-    release(); clearTimeout(completionTimer); stopNarration(); video.pause();
+    release(); effects.stopAll(); clearTimeout(completionTimer); stopNarration(); video.pause();
     $('discovery').hidden = true; setMode('ready'); video.currentTime = activities[index].stop;
     startDrawing(index); showControls();
   }
   $('sound').addEventListener('click', () => {
-    sound = !sound; video.muted = !sound;
+    sound = !sound; video.muted = !sound; effects.setEnabled(sound);
     $('sound').setAttribute('aria-pressed', String(sound));
     $('sound').setAttribute('aria-label', sound ? 'Sesi kapat' : 'Sesi aç');
     $('sound').title = sound ? 'Sesi kapat' : 'Sesi aç';
@@ -415,7 +433,7 @@
     if (sound && mode === 'celebrating') speak(feedback[feedback.length - 1], true);
   });
   async function resetPlayback(autoplay) {
-    release(); clearTimeout(completionTimer); stopNarration(); video.pause();
+    release(); effects.stopAll(); clearTimeout(completionTimer); stopNarration(); video.pause();
     $('discovery').hidden = true; $('freeze').hidden = true; canvas.hidden = true;
     $('journey-complete').hidden = true;
     $('jump').hidden = true;
@@ -432,11 +450,21 @@
   $('watch-again').addEventListener('click', () => resetPlayback(true));
   $('continue').addEventListener('click', async () => {
     if (!trace.complete) return;
-    release(); stopNarration();
+    release(); effects.stopAll(); stopNarration();
     nextCheckpointIndex = activityIndex + 1;
     setMode('continuing'); canvas.hidden = true; $('freeze').hidden = true;
     $('discovery').hidden = true;
-    video.style.visibility = ''; video.currentTime = Math.min(activity.resume, video.duration || activity.resume);
+    // Keep the previous video frame hidden until the destination frame is ready.
+    video.style.visibility = 'hidden';
+    const resumeAt = Math.min(activity.resume, video.duration || activity.resume);
+    if (Math.abs(video.currentTime - resumeAt) > .001) {
+      await new Promise(resolve => {
+        video.addEventListener('seeked', resolve, { once: true });
+        video.currentTime = resumeAt;
+      });
+    }
+    if (mode !== 'continuing') return;
+    video.style.visibility = '';
     $('stage-badge').textContent = 'Hikâyemiz devam ediyor'; $('status-icon').textContent = '▶';
     $('step-label').textContent = 'KEŞFİNİ TAMAMLADIN';
     setMessage('Haydi, hikâyeye dönelim.', `${activity.name} şeklini artık tanıyorsun!`);

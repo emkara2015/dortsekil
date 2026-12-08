@@ -89,7 +89,7 @@ test('straightened frame has horizontal and vertical edges aligned with drawing'
   await page.locator('#jump').evaluate(el => el.click());
   const projected=await page.locator('#freeze').evaluate(img=>{
     const m=new DOMMatrix(getComputedStyle(img).transform),s=img.clientWidth/1920;
-    return[{x:377,y:153},{x:1595,y:187},{x:1561,y:970},{x:358,y:932}].map(p=>{const q=new DOMPoint(p.x*s,p.y*s).matrixTransform(m);return{x:q.x/q.w/s,y:q.y/q.w/s};});
+    return window.SHAPE_ACTIVITIES[0].source.map(p=>{const q=new DOMPoint(p.x*s,p.y*s).matrixTransform(m);return{x:q.x/q.w/s,y:q.y/q.w/s};});
   });
   // Browsers round serialized CSS matrix coefficients; allow < 1/4 source pixel.
   projected.forEach((p,i)=>{expect(Math.abs(p.x-c[i].x)).toBeLessThan(.25);expect(Math.abs(p.y-c[i].y)).toBeLessThan(.25);});

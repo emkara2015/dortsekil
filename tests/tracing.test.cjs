@@ -58,5 +58,5 @@ test('circle keeps drawn arcs after lifting and rejects shortcuts through the ce
 test('every shape has valid ordered checkpoint times and existing audio recordings',()=>{
   const fs=require('node:fs'),path=require('node:path'),activities=require('../activities.js');
   let previous=0;
-  for(const a of activities){assert.ok(a.stop>previous&&a.resume>a.stop);previous=a.stop;assert.equal(a.source.length,4);assert.equal(a.target.length,4);for(const audio of [a.factsAudio,...a.feedback.map(f=>f.audio)])assert.ok(fs.statSync(path.join(__dirname,'../assets/audio',audio+'.mp3')).size>1000);}
+  for(const a of activities){assert.ok(a.stop>previous&&a.resume>a.stop);previous=a.stop;assert.equal(a.source.length,4);assert.equal(a.target.length,4);for(const audio of [a.instructionAudio,a.factsAudio,...a.feedback.map(f=>f.audio)].filter(Boolean))assert.ok(fs.statSync(path.join(__dirname,'../assets/audio',audio+'.mp3')).size>1000);}
 });
